@@ -133,6 +133,8 @@ async function build(){
 
   const pages = []; let ctx, y;
   const newPage = () => {
+    // a page break can come mid-paragraph: carry the text font over to the new canvas
+    const keep = ctx && ctx.font;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
     ctx.textBaseline = 'alphabetic'; pages.push(c); y = TOP;
@@ -140,6 +142,7 @@ async function build(){
       ctx.font = `500 20px ${UI}`; ctx.fillStyle = COL.mute; ctx.fillText(meta.name, M, 72);
       ctx.fillStyle = COL.line; ctx.fillRect(M, 88, CW, 2); y = TOP + 20;
     }
+    if (keep) ctx.font = keep;
   };
   const room = need => { if (y + need > H - FOOT - 20) newPage(); };
 
