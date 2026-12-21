@@ -96,10 +96,10 @@ select,button{min-height:44px;border-radius:10px;border:1px solid var(--line);ba
 /* accent signs (see render() in app.js) */
 i.k,i.m,i.s{font-style:normal}
 i.k{position:relative}
-i.k.r::after,i.k.g::after{content:"";position:absolute;left:50%;top:var(--mt,.02em);height:.3em;transform:translateX(-50%);border-radius:1px}
+i.k.r::after,i.k.g::after{content:"";position:absolute;left:50%;top:var(--mt,-.2em);height:.26em;transform:translateX(-50%);border-radius:1px}
 i.k.r::after{width:.07em;background:var(--r)}
 i.k.g::after{width:.24em;background:linear-gradient(90deg,var(--g) 0 .07em,transparent .07em .17em,var(--g) .17em)}
-i.k.b::before{content:"";position:absolute;left:10%;right:10%;bottom:var(--mb,.12em);height:.07em;background:var(--b);border-radius:1px}
+i.k.b::before{content:"";position:absolute;left:10%;right:10%;bottom:var(--mb,.05em);height:.07em;background:var(--b);border-radius:1px}
 .m.r,.syll .k.r,.syll .s.r{color:var(--r)}
 .m.b,.syll .k.b,.syll .s.b{color:var(--b)}
 .m.g,.syll .k.g,.syll .s.g{color:var(--g)}
@@ -107,7 +107,3 @@ i.k.b::before{content:"";position:absolute;left:10%;right:10%;bottom:var(--mb,.1
 .plain i.k.g::after{background:linear-gradient(90deg,currentColor 0 .07em,transparent .07em .17em,currentColor .17em)!important}
 .plain .m{color:inherit}
 .text p.sub{font-family:Outfit,sans-serif;font-size:15px;line-height:1.5;color:var(--mute);margin:0 0 20px}
-/* per-script nudges so the drawn marks sit close to the letters */
-.text[data-script=Kannada]{--mt:-.12em;--mb:.32em}
-.text[data-script=Malayalam]{--mb:.2em}
-.text[data-script=Tamil]{--mb:.18em}

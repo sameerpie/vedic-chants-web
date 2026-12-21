@@ -75,6 +75,30 @@ function applyFont(){
 // below for anudātta, a double tick for dīrgha svarita. Spacing signs (the arrows
 // some scripts use) are ordinary glyphs and are colored directly.
 let seg=null; try{ seg=new Intl.Segmenter(undefined,{granularity:'grapheme'}); }catch{}
+// Place each drawn mark just clear of its own syllable's ink, measured with canvas
+// in the font actually used, so ticks never sit on top of matras or headstrokes.
+const cv = document.createElement('canvas').getContext('2d');
+const mcache = {};
+function markPos(g){
+  const fam = SCRIPTS[st.script][1], key = fam+'|'+g;
+  if (key in mcache) return mcache[key];
+  let s='';
+  try{
+    cv.font = `100px '${fam}', 'Tiro Devanagari Sanskrit', serif`;
+    const m = cv.measureText(g);
+    if (m.fontBoundingBoxAscent!=null && m.actualBoundingBoxAscent!=null){
+      const top = (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent)/100 - 0.31;
+      const bot = (m.fontBoundingBoxDescent - m.actualBoundingBoxDescent)/100 - 0.14;
+      s = ` style="--mt:${top.toFixed(3)}em;--mb:${bot.toFixed(3)}em"`;
+    }
+  }catch{}
+  return mcache[key]=s;
+}
+async function fontsReady(sample){
+  const fam = SCRIPTS[st.script][1];
+  try{ await Promise.race([document.fonts.load(`30px '${fam}'`, sample), new Promise(r=>setTimeout(r,4000))]); }catch{}
+  for (const k in mcache) delete mcache[k];
+}
 const graphemes = t => seg ? [...seg.segment(t)].map(x=>x.segment) : [...t];
 function render(text, mode=st.mode){
   const marks = acc();
@@ -95,7 +119,7 @@ function render(text, mode=st.mode){
   for (const g of graphemes(text)){
     let bare=g, cls='';
     for (const [m,c] of marks){ if (bare.includes(m)){ bare=bare.split(m).join(''); if(!cls.includes(c)) cls+=' '+c; } }
-    out += cls ? `<i class="k${cls}">${esc(bare)}</i>` : esc(g);
+    out += cls ? `<i class="k${cls}"${markPos(bare)}>${esc(bare)}</i>` : esc(g);
   }
   return out;
 }
@@ -120,7 +144,8 @@ function scriptOptions(){
   $('script').value = st.script;
 }
 
-function showHome(){
+async function showHome(){
+  await fontsReady(INDEX.chants.map(c=>c.previews[st.script]).join(' '));
   $('reader').hidden=true; $('home').hidden=false; current=null;
   document.title='Vedic Chants';
   const roman = SCRIPTS[st.script][2]==='Roman';
@@ -150,6 +175,7 @@ async function showChant(slug, keepPos){
   let data;
   try{ data = (await getJSON(`data/${st.script}.json`))[slug]; }
   catch(e){ $('loading').textContent='Could not load this chant. Please check your connection and reload.'; return; }
+  await fontsReady(data.title + data.rows.slice(0,40).map(r=>r[1]).join(' '));
   $('loading').hidden=true; $('reader').hidden=false;
   current = slug;
   document.title = meta.name+' · Vedic Chants';
