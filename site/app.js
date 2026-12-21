@@ -148,7 +148,7 @@ async function showChant(slug, keepPos){
   if (!meta){ location.hash=''; return; }
   $('home').hidden=true; $('loading').hidden=false;
   let data;
-  try{ data = await getJSON(`data/${slug}/${st.script}.json`); }
+  try{ data = (await getJSON(`data/${st.script}.json`))[slug]; }
   catch(e){ $('loading').textContent='Could not load this chant. Please check your connection and reload.'; return; }
   $('loading').hidden=true; $('reader').hidden=false;
   current = slug;
@@ -215,7 +215,7 @@ function toast(msg){
 }
 
 async function copySection(i){
-  const data = await getJSON(`data/${current}/${st.script}.json`);
+  const data = (await getJSON(`data/${st.script}.json`))[current];
   const rows=data.rows; const out=[rows[i][1]];
   for (let k=i+1;k<rows.length && rows[k][0][0]!=='h';k++) out.push(rows[k][1]);
   try{ await navigator.clipboard.writeText(out.join('\n')); toast('Section copied'); }

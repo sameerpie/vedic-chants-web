@@ -49,8 +49,8 @@ def clean(t):
     t=re.sub(r'[ \t]+',' ',t)
     return t.strip()
 
-index=[]
-os.makedirs(OUT, exist_ok=True)
+index=[]; bundles={}
+os.makedirs(os.path.join(OUT,'data'), exist_ok=True)
 for slug,name,group,blurb in CHANTS:
     d=json.load(open(os.path.join(SRC,slug+'.json'),encoding='utf-8'))
     blocks=[dict(b,text=clean(b['text'])) for b in d['blocks']]
@@ -75,7 +75,6 @@ for slug,name,group,blurb in CHANTS:
     titles={}; previews={}
     SEP='\n~~~\n'
     joined=SEP.join(texts)
-    os.makedirs(os.path.join(OUT,'data',slug),exist_ok=True)
     for sc in SCRIPTS:
         # keep dandas: Aksharamukha turns them into '.' for several scripts
         keep = sc not in ('Thai','Burmese','Khmer','Tibetan')
@@ -86,9 +85,8 @@ for slug,name,group,blurb in CHANTS:
             o = o.replace('\ue011',dd).replace('\ue010',d)
         parts=o.split(SEP)
         assert len(parts)==len(texts),(slug,sc,len(parts),len(texts))
-        with open(os.path.join(OUT,'data',slug,sc+'.json'),'w',encoding='utf-8') as f:
-            titles[sc]=parts[0]; previews[sc]=parts[1+prev_i]
-            json.dump({'title':parts[0],'rows':[[r[0],p,r[2]] if r[2] else [r[0],p] for r,p in zip(rows,parts[1:])]},f,ensure_ascii=False,separators=(',',':'))
+        titles[sc]=parts[0]; previews[sc]=parts[1+prev_i]
+        bundles.setdefault(sc,{})[slug]={'title':parts[0],'rows':[[r[0],p,r[2]] if r[2] else [r[0],p] for r,p in zip(rows,parts[1:])]}
     secs=[i for i,r in enumerate(rows) if r[0] in ('h2','h3')]
     lines=sum(1 for r in rows if r[0]=='p')
     first=next((r[1] for r in rows if r[0]=='p' and re.search('[\u0951\u0952]',r[1])), rows[0][1])
@@ -96,4 +94,7 @@ for slug,name,group,blurb in CHANTS:
                   'sections':len(secs),'accents':sum(r[1].count('\u0951')+r[1].count('\u0952')+r[1].count('\u1cda') for r in rows),
                   'titles':titles,'previews':previews})
     print(slug, src, len(rows),'rows', len(secs),'sections', 'native=',native)
+for sc,b in bundles.items():
+    with open(os.path.join(OUT,'data',sc+'.json'),'w',encoding='utf-8') as f:
+        json.dump(b,f,ensure_ascii=False,separators=(',',':'))
 json.dump({'scripts':SCRIPTS,'chants':index},open(os.path.join(OUT,'data','index.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)

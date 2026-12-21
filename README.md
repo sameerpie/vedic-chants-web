@@ -15,7 +15,7 @@ site/            the app: static files, open site/index.html through any web ser
   style.css
   app.js
   data/index.json             chant list with titles and previews in every script
-  data/<chant>/<Script>.json  one file per chant per script
+  data/<Script>.json          every chant in one script
 tools/
   parse_site.py   turns saved Google Site pages into structured JSON
   build.py        converts every chant into every script and writes site/data
