@@ -50,6 +50,12 @@ function words(s, mode){
         const hit = marks.map(([m, c]) => [rest.indexOf(m), m, c]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0] || b[1].length - a[1].length)[0];
         if (!hit){ runs.push([rest, '']); break; }
         if (hit[0]) runs.push([rest.slice(0, hit[0]), '']);
+        if (mode === 'syll' && runs.length && !runs[runs.length - 1][1]){
+          // color the syllable the arrow belongs to, like the screen does
+          const prev = runs.pop(), gs = VC.graphemes(prev[0]), last = gs.pop();
+          if (gs.length) runs.push([gs.join(''), '']);
+          runs.push([last, hit[2]]);
+        }
         runs.push([hit[1], hit[2]]); rest = rest.slice(hit[0] + hit[1].length);
       }
       return { text: runs.map(r => r[0]).join(''), marks: [], runs };
@@ -83,6 +89,17 @@ function drawWords(ctx, line, x, y, sp, size, mode){
       for (const [t, c] of w.runs){ ctx.fillStyle = c && mode !== 'plain' ? COL[c] : COL.ink; ctx.fillText(t, xx, y); xx += ctx.measureText(t).width; }
     } else {
       ctx.fillStyle = COL.ink; ctx.fillText(w.text, x, y);
+      if (mode === 'syll'){
+        // repaint the whole word in color, clipped to the accented syllable,
+        // so conjuncts keep their shaping
+        const done = new Set();
+        for (const m of w.marks){
+          if (done.has(m.pre)) continue; done.add(m.pre);
+          const a = ctx.measureText(m.pre).width, b = ctx.measureText(m.pre + m.g).width;
+          ctx.save(); ctx.beginPath(); ctx.rect(x + a, y - size * 2, b - a, size * 3); ctx.clip();
+          ctx.fillStyle = COL[m.c]; ctx.fillText(w.text, x, y); ctx.restore();
+        }
+      }
       for (const m of w.marks){
         const a = ctx.measureText(m.pre).width, gm = ctx.measureText(m.pre + m.g), b = gm.width;
         const solo = ctx.measureText(m.g);
@@ -108,7 +125,7 @@ async function build(){
   const meta = VC.INDEX.chants.find(c => c.slug === slug);
   const data = (await VC.getJSON(`data/${st.script}.json`))[slug];
   const fam = VC.SCRIPTS[st.script][1], roman = VC.SCRIPTS[st.script][2] === 'Roman';
-  const mode = st.mode === 'syll' ? 'marks' : st.mode;
+  const mode = st.mode;
   const F = (px, w = '') => `${w} ${px}px '${fam}', 'Tiro Devanagari Sanskrit', serif`.trim();
   const BODY = roman ? 27 : 30, LH = roman ? 1.7 : 1.85, HS = roman ? 34 : 38;
   const all = data.title + ' ' + data.rows.map(r => r[1]).join(' ');
