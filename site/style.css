@@ -107,3 +107,5 @@ i.k.b::before{content:"";position:absolute;left:10%;right:10%;bottom:var(--mb,.0
 .plain i.k.g::after{background:linear-gradient(90deg,currentColor 0 .07em,transparent .07em .17em,currentColor .17em)!important}
 .plain .m{color:inherit}
 .text p.sub{font-family:Outfit,sans-serif;font-size:15px;line-height:1.5;color:var(--mute);margin:0 0 20px}
+.pdfbtn{background:var(--band);color:var(--bandink);border-color:var(--band);font-weight:600}
+.pdfbtn:disabled{opacity:.6;cursor:progress}

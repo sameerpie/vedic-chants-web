@@ -279,6 +279,10 @@ addEventListener('keydown', e=>{
 scriptOptions();
 $('mode').value = st.mode;
 applyFont();
+// shared with pdf.js
+window.VC = { st, SCRIPTS, ARROWS, graphemes, getJSON, toast, acc: () => acc(),
+  get current(){ return current; }, get INDEX(){ return INDEX; } };
+
 getJSON('data/index.json').then(d=>{ INDEX=d; $('loading').hidden=true; route(); })
   .catch(()=>{ $('loading').textContent='Could not load the chant list. Please reload the page.'; });
 }

@@ -58,3 +58,10 @@ so they reach every script. It holds a list of `(pages, wrong, right)` replaceme
 two accented editions (stotrasamhita/vedamantra-book and Vaidika Vignanam), and two spelling
 conventions: a matching nasal for an anusvara inside a word before a stop (संच → सञ्च), and ꣳ for
 the Telugu page's గ్ం. The build stops if any fix no longer matches.
+
+## PDF download
+
+The reader's **Download PDF** button (`site/pdf.js`) draws each A4 page on a canvas with the
+browser's own text shaping, draws the svara marks in color, and signs every page footer
+"Mamillasoft Tech". jsPDF 2.5.1 (`site/lib/`, MIT) turns the pages into a PDF. Inside Claude the
+file is saved through the artifact `downloads` capability; elsewhere it uses a normal download link.
