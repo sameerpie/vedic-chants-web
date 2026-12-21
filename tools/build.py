@@ -20,6 +20,9 @@ CHANTS = [  # slug, name, group, blurb  (site navigation order within groups)
  ('ganapati-puja-vidhi','Gaṇapati Pūjā Vidhi','Daily practice','Procedure for Gaṇapati pūjā.'),
 ]
 
+# Native titles for pages whose Google Site heading is only in English
+NATIVE = {'rudrabhishekam':'रुद्राभिषेकम्', 'ganapati-puja-vidhi':'गणपति पूजा विधिः'}
+
 SCRIPTS = ['Devanagari','Telugu','Kannada','Tamil','Malayalam','Grantha','Bengali','Assamese','Gujarati','Oriya',
            'Gurmukhi','Sinhala','Sharada','Modi','Siddham','Brahmi','Tirhuta','Newa','Nandinagari','Takri',
            'IAST','ISO','Thai','Burmese','Khmer','Tibetan']
@@ -60,6 +63,7 @@ for slug,name,group,blurb in CHANTS:
     while blocks and blocks[0]['type']=='h' and blocks[0]['level']==1:
         b=blocks.pop(0)
         if not LATIN.match(b['text']) and native is None: native=b['text']
+    native = native or NATIVE.get(slug)
     if slug=='rudram': blocks=rudram_sections(blocks)
     alltext=''.join(b['text'] for b in blocks)
     src='Telugu' if sum('\u0c00'<=c<='\u0c7f' for c in alltext) > sum('\u0900'<=c<='\u097f' for c in alltext) else 'Devanagari'
