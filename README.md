@@ -50,3 +50,11 @@ Fonts rarely include the Vedic accent signs for every script, and browsers paint
 ## Hosting
 
 Any static host works (GitHub Pages, Netlify, Cloudflare Pages). For GitHub Pages, publish the `site/` folder.
+
+## Corrections
+
+`tools/corrections.py` applies the proofreading fixes on top of the site text before conversion,
+so they reach every script. It holds a list of `(pages, wrong, right)` replacements checked against
+two accented editions (stotrasamhita/vedamantra-book and Vaidika Vignanam), and two spelling
+conventions: a matching nasal for an anusvara inside a word before a stop (संच → सञ्च), and ꣳ for
+the Telugu page's గ్ం. The build stops if any fix no longer matches.

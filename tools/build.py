@@ -3,6 +3,8 @@ Usage: python3 -I build.py <parsed_json_dir> <out_site_dir>"""
 import sys, os, json, re, warnings
 warnings.filterwarnings('ignore')
 from aksharamukha import transliterate as T
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import corrections
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 
@@ -52,7 +54,7 @@ def clean(t):
     t=re.sub(r'[ \t]+',' ',t)
     return t.strip()
 
-index=[]; bundles={}
+index=[]; bundles={}; used_fixes=set()
 os.makedirs(os.path.join(OUT,'data'), exist_ok=True)
 for slug,name,group,blurb in CHANTS:
     d=json.load(open(os.path.join(SRC,slug+'.json'),encoding='utf-8'))
@@ -64,9 +66,10 @@ for slug,name,group,blurb in CHANTS:
         b=blocks.pop(0)
         if not LATIN.match(b['text']) and native is None: native=b['text']
     native = native or NATIVE.get(slug)
-    if slug=='rudram': blocks=rudram_sections(blocks)
     alltext=''.join(b['text'] for b in blocks)
     src='Telugu' if sum('\u0c00'<=c<='\u0c7f' for c in alltext) > sum('\u0900'<=c<='\u097f' for c in alltext) else 'Devanagari'
+    blocks=corrections.apply(slug, blocks, src, used_fixes)
+    if slug=='rudram': blocks=rudram_sections(blocks)
     def flag(b):
         t=b['text']
         if b['type']=='h': return ''
@@ -98,6 +101,7 @@ for slug,name,group,blurb in CHANTS:
                   'sections':len(secs),'accents':sum(r[1].count('\u0951')+r[1].count('\u0952')+r[1].count('\u1cda') for r in rows),
                   'titles':titles,'previews':previews})
     print(slug, src, len(rows),'rows', len(secs),'sections', 'native=',native)
+corrections.check(used_fixes)
 for sc,b in bundles.items():
     with open(os.path.join(OUT,'data',sc+'.json'),'w',encoding='utf-8') as f:
         json.dump(b,f,ensure_ascii=False,separators=(',',':'))
