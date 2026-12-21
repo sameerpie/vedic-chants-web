@@ -1,0 +1,52 @@
+# Vedic Chants web app
+
+A reader for the chants on the [Vedic Chants Google site](https://sites.google.com/view/vedic-chants), with:
+
+- **26 scripts.** Devanagari, Telugu, Kannada, Tamil, Malayalam, Grantha, Bengali, Assamese, Gujarati, Odia, Gurmukhi, Sinhala, IAST, ISO 15919, Śāradā, Modi, Siddham, Brāhmī, Tirhuta, Newa, Nandināgarī, Ṭākrī, Thai, Burmese, Khmer and Tibetan. Every chant is converted ahead of time with [Aksharamukha](https://github.com/virtualvinodh/aksharamukha), the same engine as aksharamukha.com, so the app works offline from static files and needs no API.
+- **Color-coded svaras**, using the colors of the Śrī Rudram Android app (`shrirudram_rev2`): svarita (॑) red, anudātta (॒) blue, dīrgha svarita (᳚) green. Four display modes: color the marks, color the whole syllable, marks without color, or hide the marks.
+- Section chips for each chant (Rudram is split into its 11 + 11 anuvākas, rudra mantras and śānti mantras), adjustable text size, a Copy button per section, light and dark themes, and it remembers your script, size and reading position.
+- No audio, by design for now.
+
+## Layout
+
+```
+site/            the app: static files, open site/index.html through any web server
+  index.html
+  style.css
+  app.js
+  data/index.json             chant list with titles and previews in every script
+  data/<chant>/<Script>.json  one file per chant per script
+tools/
+  parse_site.py   turns saved Google Site pages into structured JSON
+  build.py        converts every chant into every script and writes site/data
+```
+
+## Run locally
+
+```
+cd site && python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Rebuild the data after the Google site changes
+
+```
+pip install aksharamukha
+mkdir -p pages && cd pages
+for p in durgasuktam ganapathi-atharvashirsham ganapati-puja-vidhi k-y-sandhyavandanamt laghunyasam \
+         mahanyasam mantrapushpam purushasuktam rudrabhishekam rudram sreesuktam; do
+  curl -sSL "https://sites.google.com/view/vedic-chants/$p" -o "$p.html"
+done
+python3 ../tools/parse_site.py *.html      # writes <page>.json next to each page
+cd .. && python3 tools/build.py pages site # rewrites site/data
+```
+
+To add a chant, add its page to the loop above and a line to `CHANTS` in `tools/build.py`.
+
+## How the accents are drawn
+
+Fonts rarely include the Vedic accent signs for every script, and browsers paint a combining sign in the same color as its letter, so coloring the sign directly does not work on the web. `render()` in `app.js` removes the combining signs and draws them on the syllable with CSS: a tick above for svarita, a bar below for anudātta and a double tick for dīrgha svarita. Scripts where Aksharamukha writes the accents as arrows (↑ ↓ ↑↑) color the arrows directly.
+
+## Hosting
+
+Any static host works (GitHub Pages, Netlify, Cloudflare Pages). For GitHub Pages, publish the `site/` folder.

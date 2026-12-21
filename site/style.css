@@ -1,0 +1,113 @@
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#13111d);
+  --ink:light-dark(#1d1a2e,#ece9f5);
+  --mute:light-dark(#5d5873,#a7a2bc);
+  --line:light-dark(#e6e3ee,#2a2740);
+  --card:light-dark(#f6f4fa,#1b1829);
+  --band:#221d45;
+  --bandink:#f3f0ff;
+  --gold:#f4a51c;
+  --r:light-dark(#d1261f,#ff7a72);
+  --b:light-dark(#1c4fd6,#7aa7ff);
+  --g:light-dark(#3a9a0f,#7ddc4f);
+  --fs:30px;
+  --sf:'Tiro Devanagari Sanskrit';
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+[hidden]{display:none!important}
+button,select{font:inherit;color:inherit}
+select,button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* header band */
+.band{background:var(--band);color:var(--bandink)}
+.bandin{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.brand{font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand::before{content:"ॐ";font-family:'Tiro Devanagari Sanskrit',serif;color:var(--gold);font-size:28px;line-height:1}
+.ctl{display:flex;align-items:center;gap:10px}
+.ctl label{font-size:14px;opacity:.85}
+.band select{background:#2f2960;color:var(--bandink);border-color:#463f80;min-width:160px}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700}
+.hero p{margin:0 0 20px;color:var(--mute);max-width:56ch;font-size:17px}
+.sample{margin:0;background:var(--band);color:#fff;border-radius:20px;padding:clamp(20px,4vw,40px);min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden}
+.sample::after{content:"ॐ";position:absolute;right:-10px;bottom:-70px;font:240px/1 'Tiro Devanagari Sanskrit',serif;color:var(--gold);opacity:.13;pointer-events:none}
+.sample .ln{font-family:var(--sf),'Tiro Devanagari Sanskrit',serif;font-size:clamp(24px,3.4vw,36px);line-height:1.9;position:relative;z-index:1}
+.sample .cap{font-size:14px;opacity:.75;position:relative;z-index:1}
+.sample{--r:#ff6f66;--b:#8fb3ff;--g:#8be05c}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend b{font:400 26px/1 var(--sf),'Tiro Devanagari Sanskrit',serif;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--card)}
+.groups h2,#groups h2{font-size:15px;color:var(--mute);font-weight:600;margin:36px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border-radius:16px;padding:18px 20px;border:1px solid transparent;transition:border-color .15s}
+.card:hover{border-color:var(--gold)}
+.card .nt{font:400 26px/1.35 var(--sf),'Tiro Devanagari Sanskrit',serif}
+.card .en{font-weight:600}
+.card .bl{color:var(--mute);font-size:15px}
+.card .meta{color:var(--mute);font-size:13px;margin-top:auto;padding-top:6px}
+.resume{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:light-dark(#fff4dc,#2a2213);border-radius:14px;padding:12px 18px;margin-bottom:8px}
+.resume a{font-weight:600}
+.foot{color:var(--mute);font-size:14px;padding-block:48px 32px}
+
+/* reader */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.barin{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-block:8px}
+.back{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex}
+.seg button{border-radius:0;width:52px}
+.seg button:first-child{border-radius:10px 0 0 10px}
+.seg button:last-child{border-radius:0 10px 10px 0;border-left:0}
+.toc{display:flex;gap:8px;padding-block:0 10px;white-space:nowrap;scrollbar-width:thin}
+.toc:empty{display:none}
+.toc a{flex:none;text-decoration:none;font:15px/1 var(--sf),'Tiro Devanagari Sanskrit',serif;padding:9px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.toc a.on{background:var(--band);color:#fff;border-color:var(--band)}
+.text{padding-block:28px 80px;max-width:980px}
+.text .ttl{font:400 calc(var(--fs)*1.4)/1.3 var(--sf),'Tiro Devanagari Sanskrit',serif;margin:0 0 6px}
+.text .sub{color:var(--mute);margin:0 0 20px;font-size:15px}
+.text h2,.text h3,.text h4{font-family:var(--sf),'Tiro Devanagari Sanskrit',serif;font-weight:400;color:light-dark(#3b2f8f,#c8bfff);margin:1.6em 0 .5em;scroll-margin-top:130px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.text h2{font-size:calc(var(--fs)*1.05)}
+.text h3,.text h4{font-size:calc(var(--fs)*.92)}
+.text h2 button,.text h3 button{font:14px Outfit,sans-serif;min-height:36px;color:var(--mute)}
+.text p{font-family:var(--sf),'Tiro Devanagari Sanskrit',serif;font-size:var(--fs);line-height:2;margin:0;overflow-wrap:break-word}
+.text p.e{margin-bottom:.7em}
+.text p.n{font-family:Outfit,var(--sf),sans-serif;font-size:calc(var(--fs)*.6);color:var(--mute);font-style:italic;line-height:1.6;margin:.3em 0 .6em}
+.text .lt{font-family:'Noto Serif','Gentium Book Plus',serif}
+.loading{padding-block:60px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;z-index:9}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .sample{min-height:0}
+  .band select{min-width:0;max-width:52vw}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* accent signs (see render() in app.js) */
+i.k,i.m,i.s{font-style:normal}
+i.k{position:relative}
+i.k.r::after,i.k.g::after{content:"";position:absolute;left:50%;top:var(--mt,.02em);height:.3em;transform:translateX(-50%);border-radius:1px}
+i.k.r::after{width:.07em;background:var(--r)}
+i.k.g::after{width:.24em;background:linear-gradient(90deg,var(--g) 0 .07em,transparent .07em .17em,var(--g) .17em)}
+i.k.b::before{content:"";position:absolute;left:10%;right:10%;bottom:var(--mb,.12em);height:.07em;background:var(--b);border-radius:1px}
+.m.r,.syll .k.r,.syll .s.r{color:var(--r)}
+.m.b,.syll .k.b,.syll .s.b{color:var(--b)}
+.m.g,.syll .k.g,.syll .s.g{color:var(--g)}
+.plain i.k::after,.plain i.k::before{background:currentColor!important}
+.plain i.k.g::after{background:linear-gradient(90deg,currentColor 0 .07em,transparent .07em .17em,currentColor .17em)!important}
+.plain .m{color:inherit}
+.text p.sub{font-family:Outfit,sans-serif;font-size:15px;line-height:1.5;color:var(--mute);margin:0 0 20px}
+/* per-script nudges so the drawn marks sit close to the letters */
+.text[data-script=Kannada]{--mt:-.12em;--mb:.32em}
+.text[data-script=Malayalam]{--mb:.2em}
+.text[data-script=Tamil]{--mb:.18em}
