@@ -83,8 +83,8 @@ deploy. `site/vercel.json` keeps the service worker from being cached.
 ## Stotras
 
 `sources/stotras/*.json` hold six stotras (Liṅgāṣṭakam, Bilvāṣṭakam, Śivāṣṭakam, Śiva Pañcākṣara,
-Kṛṣṇāṣṭakam, Mahāgaṇeśa Pañcaratnam). Five come from
+Kṛṣṇāṣṭakam, Mahāgaṇeśa Pañcaratnam, Kālabhairavāṣṭakam, Saundarya Laharī, Śivānanda Laharī). Most come from
 [stotrasamhita/stotra-sangrahah](https://github.com/stotrasamhita/stotra-sangrahah) via
-`tools/tex_stotra.py`; Śivāṣṭakam comes from kaustubhk24/sangrah. Each was compared with Vaidika
+`tools/tex_stotra.py`; Śivāṣṭakam and Śivānanda Laharī come from kaustubhk24/sangrah. Each was compared with Vaidika
 Vignanam and differences settled by majority reading. The build reads them when a page is not in
 the site folder.

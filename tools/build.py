@@ -26,6 +26,9 @@ CHANTS = [  # slug, name, group, blurb  (site navigation order within groups)
  ('shiva-panchakshari','Śiva Pañcākṣara Stotram','Stotras','Śaṅkara’s hymn on the five syllables na-maḥ-śi-vā-ya.'),
  ('krishnashtakam','Kṛṣṇāṣṭakam','Stotras','“Vasudevasutaṁ devaṁ”, salutations to Kṛṣṇa, the world teacher.'),
  ('ganesha-pancharatnam','Mahāgaṇeśa Pañcaratnam','Stotras','Śaṅkara’s five jewels for Gaṇeśa, “Mudākarātta modakam”.'),
+ ('kalabhairavashtakam','Kālabhairavāṣṭakam','Stotras','Śaṅkara’s eight verses to Kālabhairava, lord of Kāśī.'),
+ ('soundarya-lahari','Saundarya Laharī','Stotras','Śaṅkara’s hundred verses to the Devī: Ānanda Laharī and Saundarya Laharī.'),
+ ('sivananda-lahari','Śivānanda Laharī','Stotras','Śaṅkara’s hundred verses of devotion to Śiva.'),
 ]
 STOTRAS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sources', 'stotras')
 

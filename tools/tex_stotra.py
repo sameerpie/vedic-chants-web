@@ -26,19 +26,27 @@ def clean(t):
 
 src = open(sys.argv[1], encoding='utf-8').read()
 src = '\n'.join(l for l in src.split('\n') if not l.lstrip().startswith('%'))
-blocks, v, i = [], 0, 0
-rx = re.compile(r'\\(sect|twolineshloka\*?|fourlineindentedshloka\*?|onelineshloka\*?)')
+blocks, v, i, extra = [], 0, 0, False
+rx = re.compile(r'\\(sect|dnsub|twolineshloka\*?|threelineshloka\*?|fourlineindentedshloka\*?|onelineshloka\*?)')
+DECADE = '--decades' in sys.argv
 while True:
     m = rx.search(src, i)
     if not m: break
     kind = m.group(1).rstrip('*'); star = m.group(1).endswith('*')
+    if kind == 'dnsub':
+        (t,), i = args(src, m.end(), 1)
+        blocks.append({'type': 'h', 'level': 2, 'text': clean(t)}); continue
     if kind == 'sect':
         (t,), i = args(src, m.end(), 1)
         blocks.append({'type': 'h', 'level': 1, 'text': re.sub(r'\s*[०-९]+$', '', clean(t))}); continue
-    n = {'twolineshloka': 2, 'fourlineindentedshloka': 4, 'onelineshloka': 1}[kind]
+    n = {'twolineshloka': 2, 'threelineshloka': 3, 'fourlineindentedshloka': 4, 'onelineshloka': 1}[kind]
     ls, i = args(src, m.end(), n)
     ls = [clean(x) for x in ls]
     v += 1
+    if DECADE and star and not extra:
+        extra = True; blocks.append({'type': 'h', 'level': 3, 'text': 'अधिकश्लोकाः'})
+    elif DECADE and not star and v % 10 == 1:
+        blocks.append({'type': 'h', 'level': 3, 'text': f'श्लोकाः {num(v)}–{num(v + 9)}'})
     for k, l in enumerate(ls):
         last = k == len(ls) - 1
         end = f' ॥ {num(v)} ॥' if last else (' ।' if (n == 4 and k == 1) or (n == 2 and k == 0) else '')
