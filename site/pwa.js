@@ -20,7 +20,7 @@ function howto(){
   let list;
   if (ios) list = ['Tap the <b>Share</b> button (the square with an arrow) in Safari or Chrome.', 'Scroll down and tap <b>Add to Home Screen</b>.', 'Tap <b>Add</b>.'];
   else if (android && firefox) list = ['Tap the <b>⋮</b> menu.', 'Tap <b>Install</b> or <b>Add to Home screen</b>.'];
-  else if (android) list = ['Tap the <b>⋮</b> menu at the top right of Chrome.', 'Tap <b>Install app</b> (on some phones it says <b>Add to Home screen</b>, then <b>Install</b>).', 'Confirm with <b>Install</b>.'];
+  else if (android) list = ['Tap the <b>⋮</b> menu at the top right of Chrome and look for <b>Install app</b> or <b>Add to Home screen</b>.', 'If it isn\'t there, tap <b>Share…</b> in that menu, then <b>Add to Home screen</b> (you may need to scroll the share options).', 'Or keep reading for a minute and tap <b>Install app</b> here again: once Chrome allows it, this button installs directly.'];
   else if (macSafari) list = ['In the Safari menu bar, open <b>File</b>.', 'Choose <b>Add to Dock</b>.', 'Click <b>Add</b>.'];
   else list = ['Click the install icon at the right end of the address bar, or open the browser menu.', 'Choose <b>Install Vedic Chants</b>.'];
   steps.innerHTML = list.map(s => `<li>${s}</li>`).join('');
@@ -30,7 +30,14 @@ function howto(){
 if (!standalone && !framed){
   // Show the button right away on phones and Safari; desktop Chrome/Edge show it when ready.
   if (ios || android || macSafari) btn.hidden = false;
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; btn.hidden = false; });
+  addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); ask = e; btn.hidden = false;
+    // if the steps are open, swap them for a one-tap install
+    if (dlg.open){ steps.innerHTML = '<li>Your browser is ready. Tap <b>Install now</b>.</li>'; dlg.querySelector('form button').textContent = 'Install now'; dlg.dataset.install = '1'; }
+  });
+  dlg.addEventListener('close', async () => {
+    if (dlg.dataset.install && ask){ delete dlg.dataset.install; dlg.querySelector('form button').textContent = 'Got it'; ask.prompt(); try { await ask.userChoice; } catch {} ask = null; }
+  });
   addEventListener('appinstalled', () => { btn.hidden = true; ask = null; });
   btn.addEventListener('click', async () => {
     if (!ask) return howto();
