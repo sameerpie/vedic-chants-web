@@ -18,8 +18,11 @@ CHANTS = [  # slug, name, group, blurb  (site navigation order within groups)
  ('durgasuktam','Durgā Sūktam','Sūktas','Seven mantras to Agni and Durgā for protection.'),
  ('mantrapushpam','Mantrapuṣpam','Sūktas','Mahā Mantrapuṣpam with Nārāyaṇa and Durgā Sūktams.'),
  ('ganapathi-atharvashirsham','Gaṇapati Atharvaśīrṣam','Sūktas','The Gaṇapati Upaniṣad.'),
+ ('shiva-puja','Śiva Pūjā with Mahānyāsa','Rudra','Śiva pūjā and abhiṣeka, preceded by the basic Mahānyāsa (vedamantra-book).'),
  ('k-y-sandhyavandanamt','Sandhyāvandanam','Daily practice','Nitya sandhyāvandanam of the Kṛṣṇa Yajurveda, step by step.'),
  ('ganapati-puja-vidhi','Gaṇapati Pūjā Vidhi','Daily practice','Procedure for Gaṇapati pūjā.'),
+ ('yajur-upakarma','Yajur Upākarma','Daily practice','The mahā-saṅkalpa for the annual Yajurveda upākarma (vedamantra-book).'),
+ ('ashirvada-mantrah','Āśīrvāda Mantras','Daily practice','Vedic blessing mantras from the Taittirīya Brāhmaṇa and Kāṭhaka (vedamantra-book).'),
  ('lingashtakam','Liṅgāṣṭakam','Stotras','Eight verses in praise of the Śiva liṅga.'),
  ('bilvashtakam','Bilvāṣṭakam','Stotras','Offering the bilva leaf to Śiva.'),
  ('shivashtakam','Śivāṣṭakam','Stotras','“Prabhuṁ prāṇanāthaṁ”, eight verses to Śiva.'),
@@ -30,6 +33,7 @@ CHANTS = [  # slug, name, group, blurb  (site navigation order within groups)
  ('soundarya-lahari','Saundarya Laharī','Stotras','Śaṅkara’s hundred verses to the Devī: Ānanda Laharī and Saundarya Laharī.'),
  ('sivananda-lahari','Śivānanda Laharī','Stotras','Śaṅkara’s hundred verses of devotion to Śiva.'),
 ]
+VEDAMANTRA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sources', 'vedamantra')
 STOTRAS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sources', 'stotras')
 
 # Native titles for pages whose Google Site heading is only in English
@@ -69,6 +73,7 @@ os.makedirs(os.path.join(OUT,'data'), exist_ok=True)
 for slug,name,group,blurb in CHANTS:
     path=os.path.join(SRC,slug+'.json')
     if not os.path.exists(path): path=os.path.join(STOTRAS,slug+'.json')
+    if not os.path.exists(path): path=os.path.join(VEDAMANTRA,slug+'.json')
     d=json.load(open(path,encoding='utf-8'))
     blocks=[dict(b,text=clean(b['text'])) for b in d['blocks']]
     blocks=[b for b in blocks if b['text']]

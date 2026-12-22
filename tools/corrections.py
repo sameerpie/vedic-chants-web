@@ -71,6 +71,11 @@ FIXES = [
     (('k-y-sandhyavandanamt',), 'శిధి॒రేవ॑', 'శిథి॒రేవ॑'),
     (('k-y-sandhyavandanamt',), 'మి॒త్రస్య॑ చ॒ర్షణీ॒', 'మి॒త్రస్య॑ చర్షణీ॒'),
     (('k-y-sandhyavandanamt',), 'మర్త్యో॑ అస్తు॒', 'మర్తో॑ అస్తు॒'),
+    # vedamantra-book additions (checked against the Taittirīya Saṃhitā text and Vaidika Vignanam)
+    (('shiva-puja',), 'बा॑हुश॒ध्यू᳚र्ध्वध॑न्वा', 'बा॑हुश॒र्ध्यू᳚र्ध्वध॑न्वा'),
+    (('shiva-puja',), 'स॒द्यो जा॒तं प्र॑पद्यामि', 'स॒द्यो जा॒तं प्र॑पद्या॒मि'),
+    (('shiva-puja',), 'शूल-/पाणिनम्', 'शूलपाणिनम्'),
+    (('yajur-upakarma',), 'सौर-चान्द्रमाण-द्वयेन', 'सौर-चान्द्रमान-द्वयेन'),
 ]
 
 ACCENT = re.compile('[\u0951\u0952\u1cda]')
