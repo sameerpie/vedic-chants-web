@@ -119,4 +119,6 @@ corrections.check(used_fixes)
 for sc,b in bundles.items():
     with open(os.path.join(OUT,'data',sc+'.json'),'w',encoding='utf-8') as f:
         json.dump(b,f,ensure_ascii=False,separators=(',',':'))
-json.dump({'scripts':SCRIPTS,'chants':index},open(os.path.join(OUT,'data','index.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+import hashlib
+version=hashlib.sha1(json.dumps(bundles,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:10]
+json.dump({'version':version,'scripts':SCRIPTS,'chants':index},open(os.path.join(OUT,'data','index.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)

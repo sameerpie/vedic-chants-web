@@ -123,7 +123,7 @@ function drawWords(ctx, line, x, y, sp, size, mode){
 async function build(){
   const VC = window.VC, st = VC.st, slug = VC.current;
   const meta = VC.INDEX.chants.find(c => c.slug === slug);
-  const data = (await VC.getJSON(`data/${st.script}.json`))[slug];
+  const data = (await VC.getJSON(VC.dataURL(st.script)))[slug];
   const fam = VC.SCRIPTS[st.script][1], roman = VC.SCRIPTS[st.script][2] === 'Roman';
   const mode = st.mode;
   const F = (px, w = '') => `${w} ${px}px '${fam}', 'Tiro Devanagari Sanskrit', serif`.trim();

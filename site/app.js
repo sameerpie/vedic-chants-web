@@ -132,6 +132,9 @@ function legendHTML(){
 }
 
 // ---------- data ----------
+// chant files carry the build version, so a cached copy from an older build is never mixed
+// with a newer chant list
+const dataURL = sc => `data/${sc}.json?v=${(INDEX&&INDEX.version)||'0'}`;
 async function getJSON(url){
   if (cache[url]) return cache[url];
   const r = await fetch(url); if(!r.ok) throw new Error(r.status+' '+url);
@@ -175,7 +178,14 @@ async function showChant(slug, keepPos){
   if (!meta){ location.hash=''; return; }
   $('home').hidden=true; $('loading').hidden=false;
   let data;
-  try{ data = (await getJSON(`data/${st.script}.json`))[slug]; }
+  try{
+    data = (await getJSON(dataURL(st.script)))[slug];
+    if (!data){ // stale copy: fetch a fresh one once
+      const u = dataURL(st.script)+'&t='+Date.now(); delete cache[dataURL(st.script)];
+      data = (cache[dataURL(st.script)] = await getJSON(u))[slug];
+    }
+    if (!data) throw new Error('missing '+slug);
+  }
   catch(e){ $('loading').textContent='Could not load this chant. Please check your connection and reload.'; return; }
   await fontsReady(data.title + data.rows.slice(0,40).map(r=>r[1]).join(' '));
   $('loading').hidden=true; $('reader').hidden=false;
@@ -243,7 +253,7 @@ function toast(msg){
 }
 
 async function copySection(i){
-  const data = (await getJSON(`data/${st.script}.json`))[current];
+  const data = (await getJSON(dataURL(st.script)))[current];
   const rows=data.rows; const out=[rows[i][1]];
   for (let k=i+1;k<rows.length && rows[k][0][0]!=='h';k++) out.push(rows[k][1]);
   try{ await navigator.clipboard.writeText(out.join('\n')); toast('Section copied'); }
@@ -294,8 +304,8 @@ $('mode').value = st.mode;
 applyFont();
 // shared with pdf.js
 window.VC = { st, SCRIPTS, ARROWS, graphemes, getJSON, toast, acc: () => acc(),
-  get current(){ return current; }, get INDEX(){ return INDEX; } };
+  dataURL, get current(){ return current; }, get INDEX(){ return INDEX; } };
 
-getJSON('data/index.json').then(d=>{ INDEX=d; $('loading').hidden=true; route(); })
+getJSON('data/index.json?t='+Date.now()).then(d=>{ INDEX=d; $('loading').hidden=true; route(); })
   .catch(()=>{ $('loading').textContent='Could not load the chant list. Please reload the page.'; });
 }
