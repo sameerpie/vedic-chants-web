@@ -65,3 +65,13 @@ The reader's **Download PDF** button (`site/pdf.js`) draws each A4 page on a can
 browser's own text shaping, draws the svara marks in color, and signs every page footer
 "Mamillasoft Tech". jsPDF 2.5.1 (`site/lib/`, MIT) turns the pages into a PDF. Inside Claude the
 file is saved through the artifact `downloads` capability; elsewhere it uses a normal download link.
+
+## Installable app (PWA)
+
+`site/manifest.webmanifest`, `site/sw.js` and `site/pwa.js` make the site installable, with an
+**Install app** button where the browser supports it. The service worker caches the app and, the
+first time a script is opened, every chant in that script, so it keeps working offline. Bump
+`VERSION` in `sw.js` when the app shell changes.
+
+`.github/workflows/pages.yml` deploys `site/` to GitHub Pages on every push to `main`. Turn it on
+once under **Settings → Pages → Build and deployment → Source: GitHub Actions**.

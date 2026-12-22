@@ -109,3 +109,5 @@ i.k.b::before{content:"";position:absolute;left:10%;right:10%;bottom:var(--mb,.0
 .text p.sub{font-family:Outfit,sans-serif;font-size:15px;line-height:1.5;color:var(--mute);margin:0 0 20px}
 .pdfbtn{background:var(--band);color:var(--bandink);border-color:var(--band);font-weight:600}
 .pdfbtn:disabled{opacity:.6;cursor:progress}
+.install{background:var(--gold);color:#221d45;border-color:var(--gold);font-weight:600}
+@media(display-mode:standalone){.install{display:none}}

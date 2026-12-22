@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vedic Chants</title>
 <meta name="claude:search" content="A reader for Vedic chants such as Sri Rudram, Purusha Suktam, Sri Suktam, Durga Suktam, Mantrapushpam, Mahanyasam and Sandhyavandanam. Pick any of 26 scripts, from Devanagari, Telugu, Kannada and Tamil to Grantha and IAST, and read the text with its svara accent marks color coded. Deep indigo header with a marigold Om, clean white reading page, light and dark themes.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#221d45">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vedic Chants">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Tiro+Devanagari+Sanskrit&display=swap">
@@ -16,6 +22,7 @@
   <div class="wrap bandin">
     <a class="brand" href="#">Vedic Chants</a>
     <div class="ctl">
+      <button id="install" class="install" hidden>Install app</button>
       <label for="script">Script</label>
       <select id="script"></select>
     </div>
@@ -62,5 +69,6 @@
 <div id="loading" class="wrap loading">Loading…</div>
 <script src="app.js"></script>
 <script src="pdf.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>
