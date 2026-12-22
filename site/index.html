@@ -20,9 +20,11 @@
 <body>
 <header class="band">
   <div class="wrap bandin">
-    <a class="brand" href="#"><span>Vedic Chants<small>by Mamillasoft Tech</small></span></a>
-    <div class="ctl">
+    <div class="brandrow">
+      <a class="brand" href="#"><span>Vedic Chants<small>by Mamillasoft Tech</small></span></a>
       <button id="install" class="install" hidden>Install app</button>
+    </div>
+    <div class="ctl">
       <label for="script">Script</label>
       <select id="script"></select>
     </div>
@@ -58,6 +60,15 @@
           <option value="plain">Marks, no color</option>
           <option value="hide">Hide marks</option>
         </select>
+        <select id="bg" aria-label="Background color">
+          <option value="auto">Background: auto</option>
+          <option value="white">Background: white</option>
+          <option value="cream">Background: cream</option>
+          <option value="sky">Background: sky</option>
+          <option value="mint">Background: mint</option>
+          <option value="night">Background: night</option>
+          <option value="black">Background: black</option>
+        </select>
         <button id="pdf" class="pdfbtn" aria-label="Download this chant as a PDF">Download PDF</button>
       </div>
     </div>
@@ -65,6 +76,13 @@
   </div>
   <article class="wrap text" id="text"></article>
 </main>
+
+<dialog id="howto" aria-labelledby="howtoT">
+  <h2 id="howtoT">Install Vedic Chants</h2>
+  <ol id="howtoSteps"></ol>
+  <p class="mute">It opens in its own window with the Om icon, and chants you have opened work offline.</p>
+  <form method="dialog"><button class="pdfbtn">Got it</button></form>
+</dialog>
 
 <div id="loading" class="wrap loading">Loading…</div>
 <script src="app.js"></script>

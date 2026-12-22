@@ -113,3 +113,21 @@ i.k.b::before{content:"";position:absolute;left:10%;right:10%;bottom:var(--mb,.0
 @media(display-mode:standalone){.install{display:none}}
 .brand span{display:flex;flex-direction:column;line-height:1.15}
 .brand small{font-size:12.5px;font-weight:500;color:var(--gold);letter-spacing:.01em}
+
+/* header row with install button */
+.brandrow{display:flex;align-items:center;gap:14px}
+.install{min-height:38px;padding:0 14px;font-size:15px}
+/* install steps */
+dialog{border:0;border-radius:18px;padding:22px 24px;max-width:min(440px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 10px;font-size:22px}
+dialog ol{padding-left:22px;margin:0 0 12px;line-height:1.6}
+dialog .mute{color:var(--mute);font-size:15px;margin:0 0 16px}
+dialog form{text-align:right;margin:0}
+/* background colors (chosen in the reader toolbar) */
+:root[data-bg=white]{color-scheme:light;--bg:#ffffff;--card:#f6f4fa;--line:#e6e3ee}
+:root[data-bg=cream]{color-scheme:light;--bg:#fbf5e6;--card:#f3e9cf;--line:#e6d8b4}
+:root[data-bg=sky]{color-scheme:light;--bg:#eef4fc;--card:#e0eaf8;--line:#cfdcf0}
+:root[data-bg=mint]{color-scheme:light;--bg:#eef8f1;--card:#ddefe3;--line:#c8e3d1}
+:root[data-bg=night]{color-scheme:dark;--bg:#13111d;--card:#1b1829;--line:#2a2740}
+:root[data-bg=black]{color-scheme:dark;--bg:#000000;--card:#111015;--line:#25232d}

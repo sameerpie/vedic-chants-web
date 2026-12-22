@@ -49,6 +49,7 @@ const st = {
   script: store.get('script','Devanagari'),
   mode: store.get('mode','marks'),
   size: store.get('size',3),
+  bg: store.get('bg','auto'),
 };
 try{ const q=new URLSearchParams(location.search).get('script'); if(q && SCRIPTS[q]) st.script=q; }catch{}
 if (!SCRIPTS[st.script]) st.script='Devanagari';
@@ -261,6 +262,12 @@ function rerender(){
 }
 
 $('script').addEventListener('change', e=>{ st.script=e.target.value; store.set('script',st.script); rerender(); });
+function applyBg(){
+  if (st.bg && st.bg!=='auto') document.documentElement.dataset.bg=st.bg; else delete document.documentElement.dataset.bg;
+  $('bg').value=st.bg||'auto';
+}
+applyBg();
+$('bg').addEventListener('change', e=>{ st.bg=e.target.value; store.set('bg',st.bg); applyBg(); for (const k in mcache) delete mcache[k]; });
 $('mode').addEventListener('change', e=>{ st.mode=e.target.value; store.set('mode',st.mode); rerender(); });
 $('smaller').addEventListener('click', ()=>{ if(st.size>0){ const r=topRow(); st.size--; store.set('size',st.size); applyFont(); if(r!=null) jump(r,false);} });
 $('bigger').addEventListener('click', ()=>{ if(st.size<SIZES.length-1){ const r=topRow(); st.size++; store.set('size',st.size); applyFont(); if(r!=null) jump(r,false);} });
