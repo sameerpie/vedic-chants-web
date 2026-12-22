@@ -32,6 +32,19 @@
 </header>
 
 <main id="home" class="wrap" hidden>
+  <div class="display" role="group" aria-label="Display settings">
+    <span>Text size</span>
+    <div class="seg"><button data-size="-1" aria-label="Smaller text">A−</button><button data-size="1" aria-label="Larger text">A+</button></div>
+    <select id="bg2" aria-label="Background color">
+          <option value="auto">Background: auto</option>
+          <option value="white">Background: white</option>
+          <option value="cream">Background: cream</option>
+          <option value="sky">Background: sky</option>
+          <option value="mint">Background: mint</option>
+          <option value="night">Background: night</option>
+          <option value="black">Background: black</option>
+        </select>
+  </div>
   <section class="hero">
     <div class="herotext">
       <h1>Chant with the svaras in sight</h1>
@@ -51,8 +64,8 @@
       <a class="back" href="#" aria-label="Back to all chants">← All chants</a>
       <div class="tools">
         <div class="seg" role="group" aria-label="Text size">
-          <button id="smaller" aria-label="Smaller text">A−</button>
-          <button id="bigger" aria-label="Larger text">A+</button>
+          <button id="smaller" data-size="-1" aria-label="Smaller text">A−</button>
+          <button id="bigger" data-size="1" aria-label="Larger text">A+</button>
         </div>
         <select id="mode" aria-label="Accent display">
           <option value="marks">Color the marks</option>

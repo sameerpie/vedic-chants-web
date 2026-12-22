@@ -67,6 +67,7 @@ function applyFont(){
   if (link.getAttribute('href')!==url) link.setAttribute('href', url);
   document.documentElement.style.setProperty('--sf', `'${fam}'`);
   document.documentElement.style.setProperty('--fs', SIZES[st.size]+'px');
+  document.documentElement.style.setProperty('--k', (SIZES[st.size]/32).toFixed(3));
 }
 
 // ---------- accent rendering ----------
@@ -264,13 +265,18 @@ function rerender(){
 $('script').addEventListener('change', e=>{ st.script=e.target.value; store.set('script',st.script); rerender(); });
 function applyBg(){
   if (st.bg && st.bg!=='auto') document.documentElement.dataset.bg=st.bg; else delete document.documentElement.dataset.bg;
-  $('bg').value=st.bg||'auto';
+  $('bg').value=$('bg2').value=st.bg||'auto';
 }
 applyBg();
-$('bg').addEventListener('change', e=>{ st.bg=e.target.value; store.set('bg',st.bg); applyBg(); for (const k in mcache) delete mcache[k]; });
+for (const id of ['bg','bg2']) $(id).addEventListener('change', e=>{ st.bg=e.target.value; store.set('bg',st.bg); applyBg(); });
 $('mode').addEventListener('change', e=>{ st.mode=e.target.value; store.set('mode',st.mode); rerender(); });
-$('smaller').addEventListener('click', ()=>{ if(st.size>0){ const r=topRow(); st.size--; store.set('size',st.size); applyFont(); if(r!=null) jump(r,false);} });
-$('bigger').addEventListener('click', ()=>{ if(st.size<SIZES.length-1){ const r=topRow(); st.size++; store.set('size',st.size); applyFont(); if(r!=null) jump(r,false);} });
+// text size buttons on the home screen and in the reader
+document.addEventListener('click', e=>{
+  const b=e.target.closest('[data-size]'); if(!b) return;
+  const n=Math.max(0,Math.min(SIZES.length-1,st.size+ +b.dataset.size)); if(n===st.size) return;
+  const r=current && !$('reader').hidden ? topRow() : null;
+  st.size=n; store.set('size',st.size); applyFont(); if(r!=null) jump(r,false);
+});
 $('toc').addEventListener('click', e=>{ const a=e.target.closest('[data-go]'); if(!a) return; e.preventDefault(); jump(+a.dataset.go); });
 $('text').addEventListener('click', e=>{ const b=e.target.closest('[data-copy]'); if(b) copySection(+b.dataset.copy); });
 addEventListener('scroll', onScroll, {passive:true});

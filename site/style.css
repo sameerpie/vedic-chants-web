@@ -131,3 +131,16 @@ dialog form{text-align:right;margin:0}
 :root[data-bg=mint]{color-scheme:light;--bg:#eef8f1;--card:#ddefe3;--line:#c8e3d1}
 :root[data-bg=night]{color-scheme:dark;--bg:#13111d;--card:#1b1829;--line:#2a2740}
 :root[data-bg=black]{color-scheme:dark;--bg:#000000;--card:#111015;--line:#25232d}
+
+/* display settings on the home screen; --k follows the chosen text size */
+:root{--k:.938}
+.display{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.display span{font-weight:600}
+.hero p{font-size:calc(17px*var(--k))}
+.sample .ln{font-size:calc(clamp(24px,3.4vw,36px)*var(--k))}
+.card .nt{font-size:calc(26px*var(--k))}
+.card .en{font-size:calc(17px*var(--k))}
+.card .bl{font-size:calc(15px*var(--k))}
+.card .meta{font-size:calc(13px*var(--k))}
+.resume{font-size:calc(16px*var(--k))}
+.display{margin:16px 0 0}
