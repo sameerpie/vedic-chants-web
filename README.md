@@ -75,3 +75,7 @@ first time a script is opened, every chant in that script, so it keeps working o
 
 `.github/workflows/pages.yml` deploys `site/` to GitHub Pages on every push to `main`. Turn it on
 once under **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+It can also be hosted on Vercel at its own root address, the same way as TithiSmriti: import this
+repository in Vercel, set **Root Directory** to `site` and **Framework Preset** to `Other`, and
+deploy. `site/vercel.json` keeps the service worker from being cached.
