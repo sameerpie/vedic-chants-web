@@ -20,7 +20,14 @@ CHANTS = [  # slug, name, group, blurb  (site navigation order within groups)
  ('ganapathi-atharvashirsham','Gaṇapati Atharvaśīrṣam','Sūktas','The Gaṇapati Upaniṣad.'),
  ('k-y-sandhyavandanamt','Sandhyāvandanam','Daily practice','Nitya sandhyāvandanam of the Kṛṣṇa Yajurveda, step by step.'),
  ('ganapati-puja-vidhi','Gaṇapati Pūjā Vidhi','Daily practice','Procedure for Gaṇapati pūjā.'),
+ ('lingashtakam','Liṅgāṣṭakam','Stotras','Eight verses in praise of the Śiva liṅga.'),
+ ('bilvashtakam','Bilvāṣṭakam','Stotras','Offering the bilva leaf to Śiva.'),
+ ('shivashtakam','Śivāṣṭakam','Stotras','“Prabhuṁ prāṇanāthaṁ”, eight verses to Śiva.'),
+ ('shiva-panchakshari','Śiva Pañcākṣara Stotram','Stotras','Śaṅkara’s hymn on the five syllables na-maḥ-śi-vā-ya.'),
+ ('krishnashtakam','Kṛṣṇāṣṭakam','Stotras','“Vasudevasutaṁ devaṁ”, salutations to Kṛṣṇa, the world teacher.'),
+ ('ganesha-pancharatnam','Mahāgaṇeśa Pañcaratnam','Stotras','Śaṅkara’s five jewels for Gaṇeśa, “Mudākarātta modakam”.'),
 ]
+STOTRAS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sources', 'stotras')
 
 # Native titles for pages whose Google Site heading is only in English
 NATIVE = {'rudrabhishekam':'रुद्राभिषेकम्', 'ganapati-puja-vidhi':'गणपति पूजा विधिः'}
@@ -57,7 +64,9 @@ def clean(t):
 index=[]; bundles={}; used_fixes=set()
 os.makedirs(os.path.join(OUT,'data'), exist_ok=True)
 for slug,name,group,blurb in CHANTS:
-    d=json.load(open(os.path.join(SRC,slug+'.json'),encoding='utf-8'))
+    path=os.path.join(SRC,slug+'.json')
+    if not os.path.exists(path): path=os.path.join(STOTRAS,slug+'.json')
+    d=json.load(open(path,encoding='utf-8'))
     blocks=[dict(b,text=clean(b['text'])) for b in d['blocks']]
     blocks=[b for b in blocks if b['text']]
     # leading h1s: drop the English page title, keep the native one as the title line
@@ -86,7 +95,9 @@ for slug,name,group,blurb in CHANTS:
         # keep dandas: Aksharamukha turns them into '.' for several scripts
         keep = sc not in ('Thai','Burmese','Khmer','Tibetan')
         j = joined.replace('॥','\ue011').replace('।','\ue010') if keep else joined
-        o = j if sc==src else T.process(src,sc,j)
+        # Aksharamukha's 'nativize' turns matching nasals back into anusvara (and final म् into ం)
+        # for these scripts; keep the text's own spelling instead.
+        o = j if sc==src else T.process(src,sc,j,nativize=sc not in ('Telugu','Kannada','Malayalam'))
         if keep:
             dd,d = ('||','|') if sc in ('IAST','ISO') else ('॥','।')
             o = o.replace('\ue011',dd).replace('\ue010',d)
