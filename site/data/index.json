@@ -1,5 +1,5 @@
 {
- "version": "bddb68a057",
+ "version": "a192eaa34c",
  "scripts": [
   "Devanagari",
   "Telugu",
@@ -233,9 +233,9 @@
    "group": "Rudra",
    "blurb": "Complete abhiṣeka procedure, from Gaṇapati pūjā to kṣamā prārthanā.",
    "source": "Devanagari",
-   "lines": 457,
-   "sections": 29,
-   "accents": 1106,
+   "lines": 476,
+   "sections": 34,
+   "accents": 1142,
    "titles": {
     "Devanagari": "रुद्राभिषेकम्",
     "Telugu": "రుద్రాభిషేకమ్",
@@ -761,9 +761,9 @@
    "group": "Daily practice",
    "blurb": "Procedure for Gaṇapati pūjā.",
    "source": "Devanagari",
-   "lines": 177,
-   "sections": 0,
-   "accents": 309,
+   "lines": 189,
+   "sections": 3,
+   "accents": 327,
    "titles": {
     "Devanagari": "गणपति पूजा विधिः",
     "Telugu": "గణపతి పూజా విధిః",

@@ -4,7 +4,7 @@ import sys, os, json, re, warnings
 warnings.filterwarnings('ignore')
 from aksharamukha import transliterate as T
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import corrections
+import corrections, additions
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 
@@ -85,6 +85,7 @@ for slug,name,group,blurb in CHANTS:
     native = native or NATIVE.get(slug)
     alltext=''.join(b['text'] for b in blocks)
     src='Telugu' if sum('\u0c00'<=c<='\u0c7f' for c in alltext) > sum('\u0900'<=c<='\u097f' for c in alltext) else 'Devanagari'
+    blocks=additions.apply(slug, blocks)
     blocks=corrections.apply(slug, blocks, src, used_fixes)
     if slug=='rudram': blocks=rudram_sections(blocks)
     def flag(b):
