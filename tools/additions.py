@@ -54,7 +54,23 @@ ADDITIONS = [
     ('ganapati-puja-vidhi', PRADAKSHINA, ganapati_close(False)),
 ]
 
+# (slug, heading the rows follow, exact rows to replace, replacement blocks)
+REPLACEMENTS = [
+    # After a full Gaṇapati pūjā the second saṅkalpa is a short punaḥ saṅkalpa
+    # (Satyanārāyaṇa vratam; Telugu Śiva pūjā vidhānam), not a repeat of kāla-deśa.
+    ('rudrabhishekam', '२. रुद्राभिषेक सङ्कल्पः',
+     ['शुभे शोभने मुहूर्ते अद्य ब्रह्मणः द्वितीयपरार्धे श्वेतवराहकल्पे वैवस्वतमन्वन्तरे कलियुगे प्रथमेपादे ……..',
+      'शुभ योग शुभ करण एवंगुण विशेषण विशिष्टायां शुभतिथौ'],
+     [p('पुनः सङ्कल्पम् – पूर्वोक्त एवङ्गुण विशेषण विशिष्टायां शुभतिथौ')]),
+]
+
 def apply(slug, blocks):
+    for s, head, old, new in REPLACEMENTS:
+        if s != slug: continue
+        i = next((k for k, b in enumerate(blocks) if b['text'].strip() == head), None)
+        assert i is not None and [b['text'].strip() for b in blocks[i + 1:i + 1 + len(old)]] == old, \
+            f'{slug}: rows to replace not found after {head}'
+        blocks = blocks[:i + 1] + [dict(b) for b in new] + blocks[i + 1 + len(old):]
     for s, anchor, add in ADDITIONS:
         if s != slug: continue
         if anchor is None:

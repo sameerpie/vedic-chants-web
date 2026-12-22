@@ -1,5 +1,5 @@
 {
- "version": "bcf71ca133",
+ "version": "271fa4c7d6",
  "scripts": [
   "Devanagari",
   "Telugu",
@@ -233,7 +233,7 @@
    "group": "Rudra",
    "blurb": "Complete abhiṣeka procedure, from Gaṇapati pūjā to kṣamā prārthanā.",
    "source": "Devanagari",
-   "lines": 476,
+   "lines": 475,
    "sections": 34,
    "accents": 1142,
    "titles": {
