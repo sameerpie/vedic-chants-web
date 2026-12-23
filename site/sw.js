@@ -1,9 +1,9 @@
 // Offline support: the app shell is cached on install; each script's chant file,
 // and the Google Fonts it uses, are cached the first time they load.
-const VERSION = 'v13';
+const VERSION = 'v14';
 const SHELL = `vc-shell-${VERSION}`, DATA = 'vc-data-2', FONTS = 'vc-fonts';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'pdf.js', 'lib/jspdf.umd.min.js',
-  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/temple.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
